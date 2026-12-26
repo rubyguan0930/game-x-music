@@ -1,0 +1,23 @@
+Game × Music  快速开始
+
+1  双击 game-x-music 里的「启动游戏音乐.command」。Unity 用 Level1，Live 用 1214hw.als。Max 打开 Game Jump MIDI 和 ScaleFilter。旧启动工具已转到这里。启动前先停止旧 My project 的 Play，关闭旧版接收器。若程序已在监听端口，启动工具会跳过该程序，请核对窗口名。
+
+2  想听到混响变化，在 Ableton 的 Session 视图找到第 3 轨，点击 Amp Bmin 150 bpm 片段左侧的小三角。片段已经开启循环。只按 Unity 的 Play 不会启动这个片段。
+
+3  在 Unity 打开 Assets/3DGamekit/Scenes/GamePlay/Level1，点 Play，再点 Game 画面。WASD 移动，空格跳跃。跑步按速度判断。Level2 也有 Ellen，Practice 里没有。结束时按 ⌘P 停止游戏。
+
+4  在 Live 第 4 轨 Game Music OSC 看 Speed 和 Jumping。第 3 轨 Game Music Decay 控制 Hybrid Reverb。Simple slice 轨的 Game Jump Slices 用一次起跳触发一个切片。Main 上的 Adaptive Music Controller 沿用原工程的关闭状态，使用时点亮它。请避开已经由 Game Music Decay 控制的同一个参数。
+
+5  独立 Max 的 Game Jump MIDI 接收 Live 转发的跳跃。ScaleFilter 里的 Jump step 默认关闭。点亮它，每次起跳让两排各走一步。如果只希望由跳跃推进，就关闭原来的节拍器。
+
+文件位置
+game-x-music/Assets/PlayerOscSender.cs 已挂到 Ellen 预制体。普通使用不用编辑代码。
+game-x-music/Music 存放设备、配套 JS、Max 文件和启动脚本。请让它们留在一起。
+Music/Backup/1214hw.als 和 Ellen.prefab 是迁移前的原件备份。
+移动工程时请把 game-x-music 和 1214hw Project 保持为同级文件夹，另请保留原来的音频素材路径。
+
+本机实测
+Unity 6000.0.58f1、Live 12.4.17、独立 Max 9.0.9。Live 单独监听 UDP 9000，Max 单独监听 9001。
+Level1 测试副本中模拟两次起跳，Max 收到两次。正式工程按一次空格，Max 收到一次。
+向 Live 发速度 0、8、0，第 3 轨 Algorithm Decay 读数依次约为 0.10、3.99、0.10 秒。
+本次没有逐个试听切片、测试所有自定义映射或验证 Level2。

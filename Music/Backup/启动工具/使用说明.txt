@@ -1,0 +1,23 @@
+游戏音乐项目 · macOS 启动说明
+
+1. 在 Finder 中双击「启动游戏音乐.command」。旁边的 launcher.py 是启动程序的一部分，两者放在一起。
+2. 等终端显示「Unity 工程已打开，Live 9000 和 Max 9001 正在监听」。首次打开工程时，留意 Live 是否提示保存当前工程。
+3. 在 Unity 打开 Assets/Scenes/GetStarted_Scene，点 ▶ Play，再点 Game 画面。按 W 行走，左 Shift + W 跑步。在 Live 的 Unity Robot OSC 面板看 Speed 是否变化。
+4. 要听吉他，在 Live 第 3 轨启动「Guitar Loop Abmin 160 bpm」片段，看 Hybrid Reverb 的算法 Decay。监听端口成功只表示接收器已启动，Speed 和旋钮变化才是实际交互验证。
+
+文件位置
+桌面/研/My project/                         Unity 工程
+  Assets/SourceFiles/Scripts/               PlayerOscSender.cs、ThirdPersonController.cs
+  Assets/Prefabs/PlayerRobot.prefab         机器人及 OSC 目标端口
+  Assets/Scenes/GetStarted_Scene.unity      可玩场景
+桌面/研/1130hw Project/
+  1130hw.als                                Live 工程
+  modulation.amxd                           原有 Max for Live 设备
+  unitycontrolmakenote.maxpat               独立 Max 音符补丁，监听 UDP 9001
+本启动工具的上一级 outputs/
+  Unity Robot OSC.amxd、RobotDecayTarget.js  Live 使用的 9000 接收器与混响映射
+  Backup/                                   之前的备份
+
+本机已核对 Unity 6000.3.5f1、Ableton Live 12 Suite 12.4.16、Max 9.0.9、Python 3 和 odot。当前机器人脚本发送至 127.0.0.1:9000。独立 Patch 的 9001 需要对应发送源才会触发音符。
+若端口已由 Live 或 Max 占用，启动器会复用监听进程。请看窗口标题确认工程或补丁名称；如果是其他文档占用了端口，先保存并关闭该文档再启动。其他程序占用端口时，终端会提示进程和端口。
+只检查、不启动：将 .command 文件拖进终端，在路径后输入空格及 --check，然后回车。

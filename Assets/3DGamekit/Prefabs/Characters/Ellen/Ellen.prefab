@@ -2406,6 +2406,7 @@ GameObject:
   - component: {fileID: 114603677736913854}
   - component: {fileID: 114579421511091938}
   - component: {fileID: 114166992771378430}
+  - component: {fileID: 114798654302138007}
   m_Layer: 9
   m_Name: Ellen
   m_TagString: Untagged
@@ -21072,3 +21073,16 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &114798654302138007
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1991219941496362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5346534325a4e1ead786aca8ba62e98, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  destination: 127.0.0.1
+  port: 9000
